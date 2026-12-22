@@ -1,0 +1,719 @@
+<?xml version='1.0' encoding='utf-8'?>
+<roblox version="4">
+  <External>null</External>
+  <External>nil</External>
+  <Item class="Folder" referent="RBX20">
+    <Properties>
+      <string name="Name">CombatClient</string>
+    </Properties>
+    <Item class="ModuleScript" referent="RBX21">
+      <Properties>
+        <string name="Name">Camera</string>
+        <ProtectedString name="Source">--!strict
+local Run=game:GetService("RunService")
+local Camera={}
+local power:{[string]:number}={Light=.65,Heavy=1.9,GuardBreak=2.6,Ultimate=3.8}
+function Camera.new(scope)
+    local pos,vel=Vector3.zero,Vector3.zero
+    local rng=Random.new()
+    local frozen=0
+    local snapshot:CFrame?=nil
+    local last:CFrame?=nil
+    local base:CFrame?=nil
+    local function undo()
+        local cam=workspace.CurrentCamera
+        if cam and last and base and cam.CFrame==last then cam.CFrame=base end
+        last=nil
+    end
+    Run:BindToRenderStep("ResonanceUndo",Enum.RenderPriority.Camera.Value-1,undo)
+    Run:BindToRenderStep("ResonanceSpring",Enum.RenderPriority.Camera.Value+1,function(dt)
+        local cam=workspace.CurrentCamera
+        if not cam then return end
+        base=cam.CFrame
+        if os.clock()&lt;frozen then
+            snapshot=snapshot or cam.CFrame
+            cam.CFrame=snapshot :: CFrame
+        else
+            snapshot=nil
+            local h=math.min(dt,.08)
+            local n=math.ceil(h*120)+1
+            for _=1,n do
+                vel=vel-(pos*1250+vel*30)*(h/n)
+                pos=pos+vel*(h/n)
+            end
+            cam.CFrame=cam.CFrame*CFrame.new(pos)*CFrame.Angles(-pos.Y*.33,pos.X*.3,pos.Z*.25)
+        end
+        last=cam.CFrame
+    end)
+    scope.add(function()
+        Run:UnbindFromRenderStep("ResonanceUndo")
+        Run:UnbindFromRenderStep("ResonanceSpring")
+        undo()
+    end)
+    return function(weight:string?,scale:number,stop:number?)
+        local w=(power[weight or "Light"] or 1)*scale
+        vel=vel+Vector3.new(rng:NextNumber(-1,1),1,rng:NextNumber(-1,1))*w
+        if vel.Magnitude&gt;8 then vel=vel.Unit*8 end
+        if stop then frozen=math.max(frozen,os.clock()+stop) end
+    end
+end
+return Camera
+</ProtectedString>
+      </Properties>
+    </Item>
+    <Item class="ModuleScript" referent="RBX22">
+      <Properties>
+        <string name="Name">Effects</string>
+        <ProtectedString name="Source">local Shared=game.ReplicatedStorage.Combat
+local Assets=require(Shared.AssetConfig)
+local Scope=require(Shared.Scope)
+local Tween=game:GetService("TweenService")
+local player=game.Players.LocalPlayer
+local Effects={}
+local white=Color3.new(1,1,1)
+local tau=math.pi*2
+function Effects.new(life)
+    local folder=Instance.new("Folder")
+    folder.Name="ResonanceLocalFX"
+    folder.Parent=workspace
+    life.add(folder)
+    local shake=require(script.Parent.Camera).new(life)
+    local active,projectiles={},{}
+    local function temporary(duration)
+        local s=Scope.new()
+        active[s]=true
+        s.add(function() active[s]=nil end)
+        task.delay(duration,s.clear)
+        return s
+    end
+    life.add(function() for s in pairs(active) do s.clear() end end)
+    local function part(s,cf,size,color,shape)
+        local p=Instance.new("Part")
+        p.Anchored=true
+        p.CanCollide=false
+        p.CanTouch=false
+        p.CanQuery=false
+        p.CastShadow=false
+        p.Material=Enum.Material.Neon
+        p.Color=color
+        p.CFrame=cf
+        p.Size=size
+        p.Shape=shape or Enum.PartType.Block
+        p.Parent=folder
+        s.add(p)
+        return p
+    end
+    local function tween(s,obj,duration,properties,style)
+        local t=Tween:Create(obj,TweenInfo.new(duration,style or Enum.EasingStyle.Quad,Enum.EasingDirection.Out),properties)
+        s.add(t)
+        t:Play()
+    end
+    local function sound(s,root,key)
+        local id=Assets.Sounds[key]
+        if not id or id==Assets.Empty then
+            if key~="Parry" then return end
+            id=Assets.ParryFallback
+        end
+        local snd=Instance.new("Sound")
+        snd.SoundId=id
+        snd.Volume=.58
+        snd.RollOffMaxDistance=95
+        snd.Parent=root
+        s.add(snd)
+        snd:Play()
+    end
+    local function ring(s,cf,r,color,time,stationary)
+        local count=24
+        for i=1,count do
+            local basis=cf*CFrame.Angles(0,tau*i/count,0)
+            local initial=stationary and r or r*.16
+            local p=part(s,basis*CFrame.new(0,0,-initial),Vector3.new(initial*.27,.12,.18),color)
+            if stationary then
+                p.Transparency=.22
+                tween(s,p,time,{Transparency=.85})
+            else
+                tween(s,p,time,{CFrame=basis*CFrame.new(0,0,-r),Size=Vector3.new(r*.27,.04,.06),Transparency=1})
+            end
+        end
+    end
+    local function number(s,p,amount,color)
+        local anchor=part(s,CFrame.new(p),Vector3.one*.1,color)
+        anchor.Transparency=1
+        local gui=Instance.new("BillboardGui")
+        gui.Size=UDim2.fromOffset(140,54)
+        gui.AlwaysOnTop=true
+        gui.StudsOffsetWorldSpace=Vector3.new(math.random(-12,12)*.1,2,0)
+        gui.Parent=anchor
+        local label=Instance.new("TextLabel")
+        label.Size=UDim2.fromScale(1,1)
+        label.Font=Enum.Font.GothamBlack
+        label.BackgroundTransparency=1
+        label.TextSize=amount&gt;=15 and 32 or 23
+        label.TextColor3=color
+        label.TextStrokeTransparency=.22
+        label.Text="−"..tostring(math.round(amount*100)/100)
+        label.Parent=gui
+        tween(s,gui,.72,{StudsOffsetWorldSpace=gui.StudsOffsetWorldSpace+Vector3.new(.8,3,0)})
+        tween(s,label,.75,{TextTransparency=1,TextStrokeTransparency=1})
+    end
+    return function(d)
+        local k,cf,color=d.vfxType,d.cframe,d.color
+        local root=d.character and d.character:FindFirstChild("HumanoidRootPart")
+        local duration=d.duration or .32
+        local s=temporary(math.max(duration+.1,.85))
+        if k=="Domain" or k=="Projectile" then task.delay(duration,s.clear) end
+        local mine=player.Character
+        local involved=mine and (mine==d.character or mine==d.source)
+        if d.weight and workspace.CurrentCamera then
+            local dist=(workspace.CurrentCamera.CFrame.Position-d.position).Magnitude
+            local scale=involved and 1 or math.max(0,1-dist/35)*.32
+            if scale&gt;0 then shake(d.weight,scale,k=="Hitstop" and involved and .08 or nil) end
+        end
+        if root and (k=="Windup" or k=="HitFlash" or k=="GuardBreak" or k=="Aura") then
+            sound(s,root,d.action)
+        end
+        if k=="SlashArc" then
+            local base=cf*CFrame.Angles(0,0,(d.side or 1)*.38)
+            for i=-6,6 do
+                local basis=base*CFrame.Angles(0,i*.2,0)
+                local radius=d.radius or 4
+                local p=part(s,basis*CFrame.new(0,0,-radius),Vector3.new(radius*.22,.08,.08+(6-math.abs(i))*.065),color)
+                tween(s,p,.17,{CFrame=basis*CFrame.new(0,0,-radius-1.6),Transparency=1})
+            end
+        elseif k=="ShockwaveRing" or k=="Impact" or k=="Rune" then
+            if k=="Impact" and d.character and projectiles[d.character] then projectiles[d.character].clear() end
+            local offset=k=="ShockwaveRing" and -2.6 or 0
+            ring(s,CFrame.new(d.position+Vector3.yAxis*offset),d.radius,color,duration,k=="Rune")
+            if k=="Rune" then ring(s,cf,d.radius*.62,white,duration,true) end
+        elseif k=="UpwardStreak" then
+            for i=1,5 do
+                local start=cf*CFrame.Angles(0,i*tau/5,0)*CFrame.new(0,-1,-1.6)
+                local p=part(s,start,Vector3.one*.15,color)
+                local a,b=Instance.new("Attachment",p),Instance.new("Attachment",p)
+                b.Position=Vector3.yAxis*8
+                local beam=Instance.new("Beam")
+                beam.Attachment0=a
+                beam.Attachment1=b
+                beam.Width0=.58
+                beam.Width1=0
+                beam.FaceCamera=true
+                beam.Color=ColorSequence.new(color,white)
+                beam.Parent=p
+                tween(s,p,.22,{CFrame=start*CFrame.new(0,6,0),Transparency=1})
+                tween(s,beam,.22,{Width0=0})
+            end
+        elseif k=="GuardBreak" then
+            local base=cf*CFrame.Angles(math.pi/2,0,0)
+            local tint=d.action=="Parry" and Color3.fromRGB(105,255,247) or Color3.fromRGB(255,177,78)
+            ring(s,base,4,tint,.22)
+            for i=1,12 do
+                local axis=base*CFrame.Angles(0,i*tau/12,0)
+                local shard=part(s,axis*CFrame.new(0,0,-1),Vector3.new(.12,.12,1.7),white)
+                tween(s,shard,.26,{CFrame=axis*CFrame.new(0,0,-5)*CFrame.Angles(.5,.45,0),Transparency=1})
+            end
+        elseif k=="Aura" or k=="HitFlash" then
+            if root then
+                local h=Instance.new("Highlight")
+                h.Adornee=d.character
+                h.DepthMode=Enum.HighlightDepthMode.Occluded
+                h.FillColor=k=="Aura" and color or white
+                h.OutlineColor=color
+                h.FillTransparency=k=="Aura" and .76 or .15
+                h.Parent=folder
+                s.add(h)
+                if k=="HitFlash" then
+                    tween(s,h,.1,{FillTransparency=1,OutlineTransparency=1})
+                    task.delay(.1,function() h:Destroy() end)
+                else
+                    local light=Instance.new("PointLight")
+                    light.Color=color
+                    light.Range=9
+                    light.Brightness=1.8
+                    light.Parent=root
+                    s.add(light)
+                    s.add(d.character.Destroying:Connect(s.clear))
+                end
+            end
+        elseif k=="Domain" then
+            local p=part(s,cf,Vector3.one,color,Enum.PartType.Ball)
+            p.Transparency=.58
+            tween(s,p,duration,{Size=Vector3.one*d.radius*2,Transparency=.9},Enum.EasingStyle.Linear)
+        elseif k=="Projectile" then
+            if d.character then
+                projectiles[d.character]=s
+                s.add(function() if projectiles[d.character]==s then projectiles[d.character]=nil end end)
+            end
+            local size=d.slash and Vector3.new(7,.35,1) or Vector3.one*2
+            local p=part(s,cf,size,color,Enum.PartType.Ball)
+            local a,b=Instance.new("Attachment",p),Instance.new("Attachment",p)
+            a.Position=Vector3.yAxis*.75
+            b.Position=-a.Position
+            local trail=Instance.new("Trail")
+            trail.Attachment0=a
+            trail.Attachment1=b
+            trail.Lifetime=.15
+            trail.Color=ColorSequence.new(white,color)
+            trail.Parent=p
+            tween(s,p,duration,{CFrame=cf*CFrame.new(0,0,-d.length)},Enum.EasingStyle.Linear)
+        elseif k=="EnergyBeam" then
+            local p=part(s,cf*CFrame.new(0,d.ground and -2 or 0,-d.length/2),
+                Vector3.new(d.width,d.ground and 1 or 3,math.max(.1,d.length)),color)
+            tween(s,p,.27,{Size=Vector3.new(.05,.05,p.Size.Z),Transparency=1})
+        end
+        if d.damage and d.damage&gt;0 then number(s,d.position,d.damage,d.action=="Guard" and color or white) end
+    end
+end
+return Effects
+</ProtectedString>
+      </Properties>
+    </Item>
+    <Item class="ModuleScript" referent="RBX23">
+      <Properties>
+        <string name="Name">Pose</string>
+        <ProtectedString name="Source">local Shared=game.ReplicatedStorage.Combat
+local Assets=require(Shared.AssetConfig)
+local Run=game:GetService("RunService")
+local Pose={}
+function Pose.new(life)
+    local playing={}
+    local function stop(model)
+        local p=playing[model]
+        if not p then return end
+        playing[model]=nil
+        if p.track then p.track:Stop(.06) p.track:Destroy() end
+        for j,offset in pairs(p.applied) do
+            if j.Parent then j.Transform=j.Transform*offset:Inverse() end
+        end
+    end
+    local function play(model,key,action,duration,startup)
+        if not model then return end
+        stop(model)
+        local p={key=key,action=action,elapsed=0,duration=duration,startup=startup,applied={},bones={}}
+        playing[model]=p
+        local h=model:FindFirstChildOfClass("Humanoid")
+        local animator=h and h:FindFirstChildOfClass("Animator")
+        local id=Assets.Animations[action]
+        if animator and id and id~=Assets.Empty then
+            local clip=Instance.new("Animation")
+            clip.AnimationId=id
+            local ok,track=pcall(function() return animator:LoadAnimation(clip) end)
+            clip:Destroy()
+            if ok then
+                p.track=track
+                track.Priority=Enum.AnimationPriority.Action
+                track:Play(.04)
+                return
+            end
+        end
+        for _,j in ipairs(model:GetDescendants()) do
+            if j:IsA("Motor6D") then p.bones[j.Name:gsub(" ","")]=j end
+        end
+    end
+    life.add(Run.PreAnimation:Connect(function()
+        for _,p in pairs(playing) do
+            for j,offset in pairs(p.applied) do
+                if j.Parent then j.Transform=j.Transform*offset:Inverse() end
+            end
+            table.clear(p.applied)
+        end
+    end))
+    life.add(Run.PreSimulation:Connect(function(dt)
+        for model,p in pairs(playing) do
+            local state=model:GetAttribute("State")
+            if not model.Parent or state=="Dead" or p.elapsed&gt;=p.duration
+                or (p.key~="Dash" and (state=="Ragdolled" or state=="Stunned")) then
+                stop(model)
+            elseif p.key=="Block" and state~="Blocking" and p.elapsed&gt;.28 then
+                stop(model)
+            elseif p.freeze and os.clock()&lt;p.freeze then
+                for j,offset in pairs(p.saved or {}) do
+                    if j.Parent then j.Transform=j.Transform*offset p.applied[j]=offset end
+                end
+            else
+                p.elapsed=p.elapsed+dt
+                if p.track then
+                    if p.freeze then p.track:AdjustSpeed(1) p.freeze=nil end
+                else
+                    local function bend(name,x,y,z)
+                        local j=p.bones[name]
+                        if not j or not j.Enabled then return end
+                        local offset=j.C0.Rotation:Inverse()*CFrame.Angles(x,y,z)*j.C0.Rotation
+                        j.Transform=j.Transform*offset
+                        p.applied[j]=offset
+                    end
+                    local t=p.elapsed
+                    local peak=math.max(.065,p.startup)
+                    local w=math.clamp(t/peak,0,1)*(1-math.clamp((t-peak)/(p.duration-peak+.001),0,1))
+                    w=math.sin(w*math.pi*.5)
+                    local side=(p.action=="M1_1" or p.action=="M1_3") and -1 or 1
+                    local heavy=p.action=="M1_4"
+                    local both=p.key=="G" or p.action=="Ground Slam" or p.action=="Earthshatter"
+                    if p.action=="Flurry Barrage" then
+                        side=math.sin((t-peak)*math.pi/.13+1.57)&gt;0 and 1 or -1
+                        w=math.abs(math.cos((t-peak)*math.pi/.13))
+                    end
+                    local lean,twist=-.2*w,side*.5*w
+                    local left,right=.52*w,.52*w
+                    local spread=0
+                    if p.key=="Dash" then lean=-.63*w left=-w right=w
+                    elseif p.key=="Block" then left=1.36 right=1.36 spread=.38
+                    elseif both then left=2.7*w right=left spread=.28*w twist=0
+                    elseif p.action=="Tempest Spin" then twist=math.pi*2*t/p.duration spread=1.45*w
+                    else
+                        local reach=(p.action=="Rising Uppercut" and 2.58 or 1.65)*w
+                        if side&lt;0 then left=reach else right=reach end
+                        if heavy then lean=-.46*w twist=.94*w end
+                        if p.action=="M1_3" then spread=.65*w end
+                    end
+                    bend(p.bones.Waist and "Waist" or "RootJoint",lean,twist,0)
+                    bend("LeftShoulder",left,0,-spread)
+                    bend("RightShoulder",right,0,spread)
+                    bend("LeftElbow",math.max(0,1.4-left)*w,0,0)
+                    bend("RightElbow",math.max(0,1.4-right)*w,0,0)
+                    if p.action=="Flurry Barrage" and t&gt;=.52 then
+                        bend("RightHip",1.75*math.sin(math.pi*math.clamp((t-.52)/.29,0,1)),0,0)
+                    end
+                end
+            end
+        end
+    end))
+    life.add(function() for model in pairs(playing) do stop(model) end end)
+    local function freeze(model,seconds)
+        local p=playing[model]
+        if p then
+            p.saved=table.clone(p.applied)
+            p.freeze=os.clock()+seconds
+            if p.track then p.track:AdjustSpeed(0) end
+        end
+    end
+    return {play=play,stop=stop,freeze=freeze}
+end
+return Pose
+</ProtectedString>
+      </Properties>
+    </Item>
+    <Item class="ModuleScript" referent="RBX24">
+      <Properties>
+        <string name="Name">Hud</string>
+        <ProtectedString name="Source">local Kits=require(game.ReplicatedStorage.Combat.CharacterConfigs)
+local player=game.Players.LocalPlayer
+local HUD={}
+local white=Color3.fromRGB(240,245,250)
+local dark=Color3.fromRGB(17,21,33)
+local function make(kind,parent,props)
+    local o=Instance.new(kind)
+    for key,v in pairs(props) do o[key]=v end
+    o.Parent=parent
+    return o
+end
+local function frame(parent,x,y,w,h,color)
+    return make("Frame",parent,{Position=UDim2.fromScale(x,y),Size=UDim2.fromScale(w,h),
+        BackgroundColor3=color,BorderSizePixel=0})
+end
+local function label(parent,x,y,w,h,size)
+    return make("TextLabel",parent,{Position=UDim2.fromScale(x,y),Size=UDim2.fromScale(w,h),
+        Text="",TextColor3=white,BackgroundTransparency=1,Font=Enum.Font.GothamBold,
+        TextSize=size,TextWrapped=true,ZIndex=4})
+end
+function HUD.new(life)
+    local gui=make("ScreenGui",player:WaitForChild("PlayerGui"),{Name="ResonanceHUD",ResetOnSpawn=false})
+    life.add(gui)
+    local panel=make("Frame",gui,{AnchorPoint=Vector2.new(.5,1),Position=UDim2.new(.5,0,1,-18),
+        Size=UDim2.new(.94,0,0,156),BackgroundColor3=dark,BackgroundTransparency=.14,BorderSizePixel=0})
+    make("UISizeConstraint",panel,{MaxSize=Vector2.new(520,156)})
+    make("UICorner",panel,{CornerRadius=UDim.new(0,12)})
+    local name=label(panel,.025,.025,.61,.14,13)
+    name.TextXAlignment=Enum.TextXAlignment.Left
+    local dash=label(panel,.62,.025,.355,.14,12)
+    dash.TextXAlignment=Enum.TextXAlignment.Right
+    local track=Color3.fromRGB(49,56,74)
+    local hp=frame(frame(panel,.025,.19,.95,.056,track),0,0,1,1,Color3.fromRGB(81,226,166))
+    local meter=frame(panel,.025,.29,.95,.043,track)
+    local charge=frame(meter,0,0,0,1,white)
+    local glow=make("UIStroke",meter,{Thickness=2,Enabled=false})
+    local ult=label(panel,.025,.347,.95,.15,13)
+    local slots={}
+    for i=1,4 do
+        local f=frame(panel,.025+(i-1)*.24,.53,.23,.41,track)
+        local shade=frame(f,0,1,1,0,Color3.new(0,0,0))
+        shade.AnchorPoint=Vector2.new(0,1)
+        shade.BackgroundTransparency=.33
+        shade.ZIndex=3
+        slots[i]={shade=shade,button=label(f,.02,.035,.96,.29,12),title=label(f,.03,.32,.94,.64,13)}
+    end
+    local health,meterValue=1,0
+    local previous
+    local counter=frame(gui,.045,.42,0,0,dark)
+    counter.Size=UDim2.fromOffset(156,78)
+    counter.BackgroundTransparency=1
+    local count=label(counter,0,0,1,.63,34)
+    local total=label(counter,0,.62,1,.36,18)
+    local scale=make("UIScale",counter,{Scale=1})
+    local hits,sum,last=0,0,-math.huge
+    local owner
+    life.add(game:GetService("RunService").RenderStepped:Connect(function(dt)
+        local model=player.Character
+        local elapsed=os.clock()-last
+        counter.Visible=model==owner and elapsed&lt;2.2
+        if counter.Visible then
+            scale.Scale=1+.18*math.exp(-elapsed*15)
+            local fade=math.clamp((elapsed-2)*5,0,1)
+            count.TextTransparency=fade
+            total.TextTransparency=fade
+            count.TextStrokeTransparency=.4+.6*fade
+            total.TextStrokeTransparency=.4+.6*fade
+        end
+        local hum=model and model:FindFirstChildOfClass("Humanoid")
+        local key=model and model:GetAttribute("Style")
+        local kit=Kits[key]
+        gui.Enabled=hum~=nil and kit~=nil
+        if not gui.Enabled then return end
+        local now=workspace:GetServerTimeNow()
+        local function remaining(k) return math.max(0,(model:GetAttribute("CD_"..k) or 0)-now) end
+        local state=model:GetAttribute("State") or "Idle"
+        local amount=model:GetAttribute("Meter") or 0
+        local buff=(model:GetAttribute("BuffUntil") or 0)-now
+        local alpha=1-math.exp(-15*dt)
+        health=health+(hum.Health/hum.MaxHealth-health)*alpha
+        meterValue=meterValue+(amount/100-meterValue)*alpha
+        hp.Size=UDim2.fromScale(health,1)
+        charge.Size=UDim2.fromScale(meterValue,1)
+        if previous~=key then
+            previous=key
+            charge.BackgroundColor3=kit.color
+            glow.Color=kit.color
+            for i,slot in ipairs(slots) do slot.title.Text=kit.moves[i].name end
+        end
+        name.Text=string.format("%s   %d/%d   ·   %s",key,math.ceil(hum.Health),hum.MaxHealth,state)
+        local escape=state=="Stunned" or state=="Ragdolled"
+        local delay=remaining(escape and "Evasive" or "Dash")
+        dash.Text="[Q] "..(escape and "Escape" or "Dash")..(delay&gt;0 and string.format(" %.1f",delay) or "")
+        glow.Enabled=amount&gt;=100 and buff&lt;=0
+        glow.Transparency=.35+.3*math.sin(now*6)
+        ult.TextColor3=glow.Enabled and kit.color or white
+        ult.Text=kit.ultimate.name.."   "..(buff&gt;0 and string.format("%.1fs",buff)
+            or glow.Enabled and "[G] READY" or string.format("%d%%",math.floor(amount)))
+        for i,slot in ipairs(slots) do
+            local left=remaining(tostring(i))
+            slot.shade.Size=UDim2.fromScale(1,math.min(1,left/kit.moves[i].cooldown))
+            slot.button.TextColor3=left&gt;0 and white or kit.color
+            slot.button.Text="["..i.."]"..(left&gt;0 and string.format("  %.1f",left) or "")
+        end
+    end))
+    return function(amount)
+        local now=os.clock()
+        if now-last&gt;=2 or owner~=player.Character then hits,sum=0,0 end
+        owner=player.Character
+        hits,sum,last=hits+1,sum+amount,now
+        count.Text=hits..(hits==1 and " HIT" or " HITS")
+        total.Text=string.format("%g DMG",sum)
+        total.TextColor3=Color3.fromRGB(115,255,224)
+    end
+end
+return HUD
+</ProtectedString>
+      </Properties>
+    </Item>
+    <Item class="LocalScript" referent="RBX25">
+      <Properties>
+        <string name="Name">Client</string>
+        <ProtectedString name="Source">local Players=game:GetService("Players")
+local Run=game:GetService("RunService")
+local UIS=game:GetService("UserInputService")
+local player=Players.LocalPlayer
+local shared=game.ReplicatedStorage:WaitForChild("Combat")
+local Kits=require(shared:WaitForChild("CharacterConfigs"))
+local life=require(shared:WaitForChild("Scope")).new()
+local input=shared:WaitForChild("CombatInput")
+local remote=shared:WaitForChild("CombatVFXEvent")
+local pose=require(script.Parent:WaitForChild("Pose")).new(life)
+local effect=require(script.Parent:WaitForChild("Effects")).new(life)
+local recordHit=require(script.Parent:WaitForChild("Hud")).new(life)
+local keys={[Enum.KeyCode.Q]="Dash",[Enum.KeyCode.F]="Block",[Enum.KeyCode.G]="G",
+    [Enum.KeyCode.One]="1",[Enum.KeyCode.Two]="2",[Enum.KeyCode.Three]="3",[Enum.KeyCode.Four]="4"}
+local serial,combo,lastPunch,ready,lastBlock=0,0,0,0,0
+local held,guard=false,false
+local queue,prediction
+-- Observe replicated guard state on remote rigs and late-streamed characters.
+local watchers={}
+local function observe(other)
+    if other==player or watchers[other] then return end
+    local group=require(shared.Scope).new()
+    watchers[other]=group
+    local disconnect
+    local function bind(model)
+        if disconnect then disconnect:Disconnect() end
+        local function changed()
+            if model:GetAttribute("State")=="Blocking" then
+                pose.play(model,"Block","Block",3600,.08)
+            end
+        end
+        disconnect=model:GetAttributeChangedSignal("State"):Connect(changed)
+        changed()
+    end
+    group.add(function() if disconnect then disconnect:Disconnect() end end)
+    group.add(other.CharacterAdded:Connect(bind))
+    if other.Character then bind(other.Character) end
+end
+local function forget(other)
+    if watchers[other] then watchers[other].clear() watchers[other]=nil end
+end
+life.add(Players.PlayerAdded:Connect(observe))
+life.add(Players.PlayerRemoving:Connect(forget))
+life.add(function() for other in pairs(watchers) do forget(other) end end)
+for _,other in ipairs(Players:GetPlayers()) do observe(other) end
+local steerUntil,nextSteer=0,0
+local function cameraYaw()
+    local look=workspace.CurrentCamera.CFrame.LookVector
+    return math.atan2(-look.X,-look.Z)
+end
+local function direction(model)
+    local root=model:FindFirstChild("HumanoidRootPart")
+    local hum=model:FindFirstChildOfClass("Humanoid")
+    if not root or not hum then return "Front" end
+    local d=CFrame.Angles(0,cameraYaw(),0):VectorToObjectSpace(hum.MoveDirection)
+    if UIS:IsKeyDown(Enum.KeyCode.A) then return "Left" end
+    if UIS:IsKeyDown(Enum.KeyCode.D) then return "Right" end
+    if math.abs(d.X)&gt;math.abs(d.Z) then return d.X&gt;0 and "Right" or "Left" end
+    return d.Z&gt;0 and "Back" or "Front"
+end
+local function send(key)
+    local model=player.Character
+    if not model then return end
+    serial=serial+1
+    local dir=direction(model)
+    if key=="Dash" and (dir=="Left" or dir=="Right") then
+        steerUntil=os.clock()+.26
+    end
+    input:FireServer(model,serial,key,dir,cameraYaw())
+end
+local function release()
+    if guard then
+        guard=false
+        send("Release")
+        if player.Character then pose.stop(player.Character) end
+    end
+end
+local function clear()
+    release()
+    held=false
+    queue=nil
+    prediction=nil
+    combo=0
+    ready=0
+    steerUntil=0
+end
+life.add(player.CharacterRemoving:Connect(clear))
+life.add(UIS.WindowFocusReleased:Connect(clear))
+life.add(UIS.TextBoxFocused:Connect(clear))
+life.add(UIS.InputBegan:Connect(function(io,processed)
+    if processed or UIS:GetFocusedTextBox() then return end
+    local key=io.UserInputType==Enum.UserInputType.MouseButton1 and "M1" or keys[io.KeyCode]
+    if io.KeyCode==Enum.KeyCode.Space then send("AirJump") end
+    if key=="Block" then guard=true
+    elseif key then
+        if key=="M1" then held=true end
+        queue={key=key,expires=os.clock()+.2}
+    end
+end))
+life.add(UIS.InputEnded:Connect(function(io)
+    if io.UserInputType==Enum.UserInputType.MouseButton1 then held=false end
+    if io.KeyCode==Enum.KeyCode.F then release() end
+end))
+life.add(Run.Heartbeat:Connect(function()
+    local model=player.Character
+    if not model then return end
+    local kit=Kits[model:GetAttribute("Style")]
+    local state=model:GetAttribute("State")
+    if not kit or not state or state=="Dead" then return end
+    local t=os.clock()
+    if t&lt;steerUntil and t&gt;=nextSteer then
+        send("Steer")
+        nextSteer=t+1/30
+    end
+    if queue and queue.expires&lt;t then queue=nil end
+    if prediction and prediction.action=="Arcane Bolt" and t-prediction.time&gt;.16 then
+        ready=math.min(ready,t+math.max(0,(model:GetAttribute("ReadyAt") or 0)-workspace:GetServerTimeNow()))
+    end
+    local key=queue and queue.key or (held and "M1" or nil)
+    local locked=state=="Stunned" or state=="Ragdolled"
+    local escaping=locked and key=="Dash"
+    local now=workspace:GetServerTimeNow()
+    local remaining=(model:GetAttribute("ReadyAt") or 0)-now
+    local special=key and key:match("^[1-4]$")
+    local cancel=special and prediction and (prediction.action=="M1_3" or prediction.action=="M1_4")
+    local early=cancel and (combo==4 and .15 or .115) or 0
+    local busy=state=="Attacking" or state=="Dashing" or state=="UsingUltimate"
+    if not escaping then
+        if locked or state=="Blocking" then return end
+        if busy and (remaining&gt;early+.045 or guard or key=="G") then return end
+        if t&lt;ready-early-.045 then return end
+    end
+    if guard and not escaping then
+        if t-lastBlock&gt;.18 then
+            lastBlock=t
+            send("Block")
+            pose.play(model,"Block","Block",3600,.08)
+        end
+        return
+    end
+    if not key then return end
+    local cd=escaping and "Evasive" or key
+    if (model:GetAttribute("CD_"..cd) or 0)&gt;now then return end
+    if key=="G" and ((model:GetAttribute("Meter") or 0)&lt;100 or (model:GetAttribute("BuffUntil") or 0)&gt;now) then return end
+    local action,duration,startup
+    if key=="M1" then
+        combo=t-lastPunch&gt;1 and 1 or combo%4+1
+        lastPunch=t
+        action="M1_"..combo
+        duration=combo==4 and .695 or .315
+        startup=combo==4 and .17 or .105
+    elseif key=="Dash" then
+        action=cd
+        duration=.25
+        startup=.06
+    else
+        local fromPunch=combo&gt;0 and t-lastPunch&lt;.5
+        combo=0
+        local move=key=="G" and kit.ultimate or kit.moves[tonumber(key)]
+        action=move.name
+        startup=fromPunch and move.kind=="beam" and .26 or move.startup
+        duration=startup+move.active+move.endLag
+    end
+    queue=nil
+    send(key)
+    ready=t+duration+math.max(0,remaining-early)
+    prediction={serial=serial,action=action,time=t}
+    pose.play(model,key,action,duration,startup)
+end))
+life.add(input.OnClientEvent:Connect(function(model,n,key,accepted)
+    if model~=player.Character or accepted then return end
+    if key=="Block" then pose.stop(model) return end
+    if prediction and n==prediction.serial then
+        pose.stop(model)
+        prediction=nil
+        ready=os.clock()+.06
+        if key=="M1" then combo=0 end
+    end
+end))
+life.add(remote.OnClientEvent:Connect(function(d)
+    if d.source==player.Character and (d.action=="Hit" or d.action=="GuardBreak") and d.damage and d.damage&gt;0 then
+        recordHit(d.damage)
+    end
+    if d.vfxType=="Windup" and d.character then
+        local predicted=d.character==player.Character and prediction
+            and prediction.action==d.action and os.clock()-prediction.time&lt;.6
+        if not predicted then pose.play(d.character,d.key,d.action,d.duration,d.startup) end
+        if d.character==player.Character and d.key=="M1" then combo=tonumber(d.action:sub(-1)) or 0 end
+    elseif d.vfxType=="Hitstop" then
+        pose.freeze(d.character,d.duration)
+        pose.freeze(d.source,d.duration)
+    end
+    effect(d)
+end))
+life.add(script.Destroying:Connect(life.clear))
+</ProtectedString>
+      </Properties>
+    </Item>
+  </Item>
+</roblox>

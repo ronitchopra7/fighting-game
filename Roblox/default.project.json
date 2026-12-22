@@ -1,0 +1,9 @@
+{
+  "name":"Resonance",
+  "tree":{
+    "$className":"DataModel",
+    "ReplicatedStorage":{"$className":"ReplicatedStorage","Combat":{"$path":"ReplicatedStorage/Combat"}},
+    "ServerScriptService":{"$className":"ServerScriptService","CombatServer":{"$path":"ServerScriptService/CombatServer"}},
+    "StarterPlayer":{"$className":"StarterPlayer","StarterPlayerScripts":{"$className":"StarterPlayerScripts","CombatClient":{"$path":"StarterPlayer/StarterPlayerScripts/CombatClient"}}}
+  }
+}

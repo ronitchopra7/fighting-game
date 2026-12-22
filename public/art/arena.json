@@ -1,0 +1,1593 @@
+{
+  "limit": 112,
+  "floor": 0,
+  "spawns": [
+    [
+      0,
+      -11
+    ],
+    [
+      0,
+      11
+    ],
+    [
+      -11,
+      0
+    ],
+    [
+      11,
+      0
+    ],
+    [
+      -10,
+      -10
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      10,
+      -10
+    ],
+    [
+      -10,
+      10
+    ],
+    [
+      -5,
+      5
+    ],
+    [
+      5,
+      -5
+    ]
+  ],
+  "practice": {
+    "player": [
+      0,
+      -1
+    ],
+    "dummy": [
+      0,
+      0.75
+    ]
+  },
+  "environment": {
+    "fog": 12836079,
+    "density": 0.0041,
+    "sky": 13561343,
+    "ground": 14859163,
+    "sun": 16769979,
+    "sunOffset": [
+      -27,
+      25,
+      34
+    ],
+    "fill": 12315391,
+    "exposure": 1.08,
+    "horizon": [
+      1.18,
+      0.7,
+      0.61
+    ],
+    "zenith": [
+      0.042,
+      0.195,
+      0.61
+    ],
+    "far": 520,
+    "petals": 5400
+  },
+  "pool": {
+    "x": 88,
+    "z": 0,
+    "width": 16,
+    "depth": 112,
+    "floor": -0.18,
+    "level": -0.035
+  },
+  "shrine": {
+    "x": 0,
+    "z": 92,
+    "width": 48,
+    "depth": 24,
+    "height": 6
+  },
+  "landmarks": [
+    {
+      "kind": "court",
+      "x": 0,
+      "z": 0,
+      "width": 62,
+      "depth": 62
+    },
+    {
+      "kind": "pool",
+      "x": 88,
+      "z": 0,
+      "width": 16,
+      "depth": 112
+    },
+    {
+      "kind": "bridge",
+      "x": 88,
+      "z": -40,
+      "width": 18,
+      "depth": 5
+    },
+    {
+      "kind": "bridge",
+      "x": 88,
+      "z": 0,
+      "width": 18,
+      "depth": 5
+    },
+    {
+      "kind": "bridge",
+      "x": 88,
+      "z": 40,
+      "width": 18,
+      "depth": 5
+    },
+    {
+      "kind": "shrine",
+      "x": 0,
+      "z": 92,
+      "width": 48,
+      "depth": 24
+    },
+    {
+      "kind": "access",
+      "x": 0,
+      "z": 68.0,
+      "width": 16,
+      "depth": 24
+    },
+    {
+      "kind": "access",
+      "x": -36.0,
+      "z": 92,
+      "width": 24,
+      "depth": 10
+    },
+    {
+      "kind": "access",
+      "x": 36.0,
+      "z": 92,
+      "width": 24,
+      "depth": 10
+    },
+    {
+      "kind": "terrace",
+      "x": -88,
+      "z": 0,
+      "width": 20,
+      "depth": 52
+    },
+    {
+      "kind": "access",
+      "x": -72.0,
+      "z": 0,
+      "width": 12,
+      "depth": 14
+    },
+    {
+      "kind": "terrace",
+      "x": 0,
+      "z": -90,
+      "width": 56,
+      "depth": 20
+    },
+    {
+      "kind": "access",
+      "x": 0,
+      "z": -76.0,
+      "width": 18,
+      "depth": 8
+    },
+    {
+      "kind": "access",
+      "x": -88,
+      "z": -32.0,
+      "width": 12,
+      "depth": 12
+    },
+    {
+      "kind": "access",
+      "x": -32.0,
+      "z": -90,
+      "width": 8,
+      "depth": 10
+    },
+    {
+      "kind": "access",
+      "x": -88,
+      "z": 32.0,
+      "width": 12,
+      "depth": 12
+    },
+    {
+      "kind": "access",
+      "x": 32.0,
+      "z": -90,
+      "width": 8,
+      "depth": 10
+    }
+  ],
+  "obstacles": [
+    {
+      "x": -22,
+      "z": -10,
+      "width": 1.2,
+      "depth": 1.2,
+      "height": 2.8
+    },
+    {
+      "x": -22,
+      "z": 10,
+      "width": 1.2,
+      "depth": 1.2,
+      "height": 2.8
+    },
+    {
+      "x": 22,
+      "z": -10,
+      "width": 1.2,
+      "depth": 1.2,
+      "height": 2.8
+    },
+    {
+      "x": 22,
+      "z": 10,
+      "width": 1.2,
+      "depth": 1.2,
+      "height": 2.8
+    },
+    {
+      "x": -32,
+      "z": -28,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": -45,
+      "z": -12,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": -14,
+      "z": -51,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": -60,
+      "z": -38,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": -47,
+      "z": -62,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": -5,
+      "z": -32,
+      "width": 1,
+      "depth": 1,
+      "height": 7.62,
+      "kind": "gate"
+    },
+    {
+      "x": -32,
+      "z": -5,
+      "width": 1,
+      "depth": 1,
+      "height": 7.62,
+      "kind": "gate"
+    },
+    {
+      "x": -52,
+      "z": -51,
+      "width": 12,
+      "depth": 10,
+      "height": 12,
+      "kind": "temple"
+    },
+    {
+      "x": -32,
+      "z": 28,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": -45,
+      "z": 12,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": -14,
+      "z": 51,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": -60,
+      "z": 38,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": -47,
+      "z": 62,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": -5,
+      "z": 32,
+      "width": 1,
+      "depth": 1,
+      "height": 7.62,
+      "kind": "gate"
+    },
+    {
+      "x": -32,
+      "z": 5,
+      "width": 1,
+      "depth": 1,
+      "height": 7.62,
+      "kind": "gate"
+    },
+    {
+      "x": -52,
+      "z": 51,
+      "width": 12,
+      "depth": 10,
+      "height": 12,
+      "kind": "temple"
+    },
+    {
+      "x": 32,
+      "z": -28,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": 45,
+      "z": -12,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": 14,
+      "z": -51,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": 60,
+      "z": -38,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": 47,
+      "z": -62,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": 5,
+      "z": -32,
+      "width": 1,
+      "depth": 1,
+      "height": 7.62,
+      "kind": "gate"
+    },
+    {
+      "x": 32,
+      "z": -5,
+      "width": 1,
+      "depth": 1,
+      "height": 7.62,
+      "kind": "gate"
+    },
+    {
+      "x": 52,
+      "z": -51,
+      "width": 12,
+      "depth": 10,
+      "height": 12,
+      "kind": "temple"
+    },
+    {
+      "x": 32,
+      "z": 28,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": 45,
+      "z": 12,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": 14,
+      "z": 51,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": 60,
+      "z": 38,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": 47,
+      "z": 62,
+      "width": 1.4,
+      "depth": 1.4,
+      "height": 6,
+      "kind": "tree"
+    },
+    {
+      "x": 5,
+      "z": 32,
+      "width": 1,
+      "depth": 1,
+      "height": 7.62,
+      "kind": "gate"
+    },
+    {
+      "x": 32,
+      "z": 5,
+      "width": 1,
+      "depth": 1,
+      "height": 7.62,
+      "kind": "gate"
+    },
+    {
+      "x": 52,
+      "z": 51,
+      "width": 12,
+      "depth": 10,
+      "height": 12,
+      "kind": "temple"
+    },
+    {
+      "kind": "bridge",
+      "x": 88,
+      "z": -40,
+      "width": 18,
+      "depth": 5,
+      "height": 0.17,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "bridge",
+      "x": 88,
+      "z": 0,
+      "width": 18,
+      "depth": 5,
+      "height": 0.17,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "bridge",
+      "x": 88,
+      "z": 40,
+      "width": 18,
+      "depth": 5,
+      "height": 0.17,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "stone",
+      "x": 80.95,
+      "z": -20.0,
+      "width": 1.98,
+      "depth": 2.25,
+      "height": 0.09,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "stone",
+      "x": 83.3,
+      "z": -19.28180360964508,
+      "width": 1.98,
+      "depth": 2.25,
+      "height": 0.09,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "stone",
+      "x": 85.65,
+      "z": -19.898393594196897,
+      "width": 1.98,
+      "depth": 2.25,
+      "height": 0.09,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "stone",
+      "x": 88.0,
+      "z": -20.70382168471887,
+      "width": 1.98,
+      "depth": 2.25,
+      "height": 0.09,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "stone",
+      "x": 90.35,
+      "z": -20.201179158703226,
+      "width": 1.98,
+      "depth": 2.25,
+      "height": 0.09,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "stone",
+      "x": 92.7,
+      "z": -19.32464001672219,
+      "width": 1.98,
+      "depth": 2.25,
+      "height": 0.09,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "stone",
+      "x": 95.05,
+      "z": -19.703274690625936,
+      "width": 1.98,
+      "depth": 2.25,
+      "height": 0.09,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "stone",
+      "x": 80.95,
+      "z": 20.0,
+      "width": 1.98,
+      "depth": 2.25,
+      "height": 0.09,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "stone",
+      "x": 83.3,
+      "z": 20.71819639035492,
+      "width": 1.98,
+      "depth": 2.25,
+      "height": 0.09,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "stone",
+      "x": 85.65,
+      "z": 20.101606405803103,
+      "width": 1.98,
+      "depth": 2.25,
+      "height": 0.09,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "stone",
+      "x": 88.0,
+      "z": 19.29617831528113,
+      "width": 1.98,
+      "depth": 2.25,
+      "height": 0.09,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "stone",
+      "x": 90.35,
+      "z": 19.798820841296774,
+      "width": 1.98,
+      "depth": 2.25,
+      "height": 0.09,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "stone",
+      "x": 92.7,
+      "z": 20.67535998327781,
+      "width": 1.98,
+      "depth": 2.25,
+      "height": 0.09,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "stone",
+      "x": 95.05,
+      "z": 20.296725309374064,
+      "width": 1.98,
+      "depth": 2.25,
+      "height": 0.09,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "shrine",
+      "x": 0,
+      "z": 92,
+      "width": 48,
+      "depth": 24,
+      "height": 6,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "stairs",
+      "x": 0,
+      "z": 68.0,
+      "width": 16,
+      "depth": 24,
+      "height": 6,
+      "outer": true,
+      "grade": "z",
+      "walk": true
+    },
+    {
+      "kind": "ramp",
+      "x": -36.0,
+      "z": 92,
+      "width": 24,
+      "depth": 10,
+      "height": 6,
+      "outer": true,
+      "grade": "x",
+      "walk": true
+    },
+    {
+      "kind": "pillar",
+      "x": -6,
+      "z": 85,
+      "width": 1.2,
+      "depth": 1.2,
+      "height": 15,
+      "outer": true,
+      "base": 6
+    },
+    {
+      "kind": "wall",
+      "x": -16,
+      "z": 102,
+      "width": 13,
+      "depth": 1,
+      "height": 7.15,
+      "outer": true,
+      "base": 6
+    },
+    {
+      "kind": "ledge",
+      "x": -15,
+      "z": 70.0,
+      "width": 6,
+      "depth": 3.8,
+      "height": 1.52,
+      "outer": true
+    },
+    {
+      "kind": "ledge",
+      "x": -15,
+      "z": 74.0,
+      "width": 6,
+      "depth": 3.8,
+      "height": 3.04,
+      "outer": true
+    },
+    {
+      "kind": "ledge",
+      "x": -15,
+      "z": 78.0,
+      "width": 6,
+      "depth": 3.8,
+      "height": 4.5600000000000005,
+      "outer": true
+    },
+    {
+      "kind": "ramp",
+      "x": 36.0,
+      "z": 92,
+      "width": 24,
+      "depth": 10,
+      "height": 6,
+      "outer": true,
+      "grade": "-x",
+      "walk": true
+    },
+    {
+      "kind": "pillar",
+      "x": 6,
+      "z": 85,
+      "width": 1.2,
+      "depth": 1.2,
+      "height": 15,
+      "outer": true,
+      "base": 6
+    },
+    {
+      "kind": "wall",
+      "x": 16,
+      "z": 102,
+      "width": 13,
+      "depth": 1,
+      "height": 7.15,
+      "outer": true,
+      "base": 6
+    },
+    {
+      "kind": "ledge",
+      "x": 15,
+      "z": 70.0,
+      "width": 6,
+      "depth": 3.8,
+      "height": 1.52,
+      "outer": true
+    },
+    {
+      "kind": "ledge",
+      "x": 15,
+      "z": 74.0,
+      "width": 6,
+      "depth": 3.8,
+      "height": 3.04,
+      "outer": true
+    },
+    {
+      "kind": "ledge",
+      "x": 15,
+      "z": 78.0,
+      "width": 6,
+      "depth": 3.8,
+      "height": 4.5600000000000005,
+      "outer": true
+    },
+    {
+      "kind": "terrace",
+      "x": -88,
+      "z": 0,
+      "width": 20,
+      "depth": 52,
+      "height": 3,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "stairs",
+      "x": -72.0,
+      "z": 0,
+      "width": 12,
+      "depth": 14,
+      "height": 3,
+      "outer": true,
+      "grade": "-x",
+      "walk": true
+    },
+    {
+      "kind": "terrace",
+      "x": 0,
+      "z": -90,
+      "width": 56,
+      "depth": 20,
+      "height": 2,
+      "outer": true,
+      "walk": true
+    },
+    {
+      "kind": "ramp",
+      "x": 0,
+      "z": -76.0,
+      "width": 18,
+      "depth": 8,
+      "height": 2,
+      "outer": true,
+      "grade": "-z",
+      "walk": true
+    },
+    {
+      "kind": "ramp",
+      "x": -88,
+      "z": -32.0,
+      "width": 12,
+      "depth": 12,
+      "height": 3,
+      "outer": true,
+      "grade": "z",
+      "walk": true
+    },
+    {
+      "kind": "stairs",
+      "x": -32.0,
+      "z": -90,
+      "width": 8,
+      "depth": 10,
+      "height": 2,
+      "outer": true,
+      "grade": "x",
+      "walk": true
+    },
+    {
+      "kind": "sakura",
+      "x": -18,
+      "z": -94,
+      "width": 1,
+      "depth": 1,
+      "height": 8,
+      "outer": true,
+      "base": 2
+    },
+    {
+      "kind": "sakura",
+      "x": -93,
+      "z": -16,
+      "width": 1,
+      "depth": 1,
+      "height": 9,
+      "outer": true,
+      "base": 3
+    },
+    {
+      "kind": "lantern",
+      "x": -95,
+      "z": -8,
+      "width": 0.72,
+      "depth": 0.72,
+      "height": 5.4,
+      "outer": true,
+      "base": 3
+    },
+    {
+      "kind": "lantern",
+      "x": -11,
+      "z": -97,
+      "width": 0.72,
+      "depth": 0.72,
+      "height": 4.4,
+      "outer": true,
+      "base": 2
+    },
+    {
+      "kind": "lantern",
+      "x": -81,
+      "z": -8,
+      "width": 0.72,
+      "depth": 0.72,
+      "height": 5.4,
+      "outer": true,
+      "base": 3
+    },
+    {
+      "kind": "lantern",
+      "x": -11,
+      "z": -83,
+      "width": 0.72,
+      "depth": 0.72,
+      "height": 4.4,
+      "outer": true,
+      "base": 2
+    },
+    {
+      "kind": "sakura",
+      "x": -26,
+      "z": -22,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": -39,
+      "z": -43,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": -66,
+      "z": -66,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": -70,
+      "z": -85,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": -91,
+      "z": -75,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": -100,
+      "z": -96,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": -43,
+      "z": -100,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": -37,
+      "z": -16,
+      "width": 1,
+      "depth": 12,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": -16,
+      "z": -41,
+      "width": 12,
+      "depth": 1,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": -74,
+      "z": -56,
+      "width": 1,
+      "depth": 12,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": -56,
+      "z": -78,
+      "width": 12,
+      "depth": 1,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": -93,
+      "z": -84,
+      "width": 1,
+      "depth": 12,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": -26,
+      "z": 22,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": -39,
+      "z": 43,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": -66,
+      "z": 66,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": -70,
+      "z": 85,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": -91,
+      "z": 75,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": -100,
+      "z": 96,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": -43,
+      "z": 100,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": -37,
+      "z": 16,
+      "width": 1,
+      "depth": 12,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": -16,
+      "z": 41,
+      "width": 12,
+      "depth": 1,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": -74,
+      "z": 56,
+      "width": 1,
+      "depth": 12,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": -56,
+      "z": 78,
+      "width": 12,
+      "depth": 1,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": -93,
+      "z": 84,
+      "width": 1,
+      "depth": 12,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 103,
+      "z": -12,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 103,
+      "z": -22,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 103,
+      "z": -32,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 103,
+      "z": -48,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": -102,
+      "z": -18,
+      "width": 1,
+      "depth": 15,
+      "height": 3.7,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": -73,
+      "z": -18,
+      "width": 1,
+      "depth": 15,
+      "height": 3.7,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": -60,
+      "z": -20,
+      "width": 1,
+      "depth": 19,
+      "height": 3.65,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": 60,
+      "z": -20,
+      "width": 1,
+      "depth": 19,
+      "height": 3.65,
+      "outer": true
+    },
+    {
+      "kind": "ramp",
+      "x": -88,
+      "z": 32.0,
+      "width": 12,
+      "depth": 12,
+      "height": 3,
+      "outer": true,
+      "grade": "-z",
+      "walk": true
+    },
+    {
+      "kind": "stairs",
+      "x": 32.0,
+      "z": -90,
+      "width": 8,
+      "depth": 10,
+      "height": 2,
+      "outer": true,
+      "grade": "-x",
+      "walk": true
+    },
+    {
+      "kind": "sakura",
+      "x": 18,
+      "z": -94,
+      "width": 1,
+      "depth": 1,
+      "height": 8,
+      "outer": true,
+      "base": 2
+    },
+    {
+      "kind": "sakura",
+      "x": -93,
+      "z": 16,
+      "width": 1,
+      "depth": 1,
+      "height": 9,
+      "outer": true,
+      "base": 3
+    },
+    {
+      "kind": "lantern",
+      "x": -95,
+      "z": 8,
+      "width": 0.72,
+      "depth": 0.72,
+      "height": 5.4,
+      "outer": true,
+      "base": 3
+    },
+    {
+      "kind": "lantern",
+      "x": 11,
+      "z": -97,
+      "width": 0.72,
+      "depth": 0.72,
+      "height": 4.4,
+      "outer": true,
+      "base": 2
+    },
+    {
+      "kind": "lantern",
+      "x": -81,
+      "z": 8,
+      "width": 0.72,
+      "depth": 0.72,
+      "height": 5.4,
+      "outer": true,
+      "base": 3
+    },
+    {
+      "kind": "lantern",
+      "x": 11,
+      "z": -83,
+      "width": 0.72,
+      "depth": 0.72,
+      "height": 4.4,
+      "outer": true,
+      "base": 2
+    },
+    {
+      "kind": "sakura",
+      "x": 26,
+      "z": -22,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 39,
+      "z": -43,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 66,
+      "z": -66,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 70,
+      "z": -85,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 91,
+      "z": -75,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 100,
+      "z": -96,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 43,
+      "z": -100,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": 37,
+      "z": -16,
+      "width": 1,
+      "depth": 12,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": 16,
+      "z": -41,
+      "width": 12,
+      "depth": 1,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": 74,
+      "z": -56,
+      "width": 1,
+      "depth": 12,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": 56,
+      "z": -78,
+      "width": 12,
+      "depth": 1,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": 93,
+      "z": -84,
+      "width": 1,
+      "depth": 12,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 26,
+      "z": 22,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 39,
+      "z": 43,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 66,
+      "z": 66,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 70,
+      "z": 85,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 91,
+      "z": 75,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 100,
+      "z": 96,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 43,
+      "z": 100,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": 37,
+      "z": 16,
+      "width": 1,
+      "depth": 12,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": 16,
+      "z": 41,
+      "width": 12,
+      "depth": 1,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": 74,
+      "z": 56,
+      "width": 1,
+      "depth": 12,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": 56,
+      "z": 78,
+      "width": 12,
+      "depth": 1,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": 93,
+      "z": 84,
+      "width": 1,
+      "depth": 12,
+      "height": 1.22,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 103,
+      "z": 12,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 103,
+      "z": 22,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 103,
+      "z": 32,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "sakura",
+      "x": 103,
+      "z": 48,
+      "width": 1,
+      "depth": 1,
+      "height": 6,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": -102,
+      "z": 18,
+      "width": 1,
+      "depth": 15,
+      "height": 3.7,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": -73,
+      "z": 18,
+      "width": 1,
+      "depth": 15,
+      "height": 3.7,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": -60,
+      "z": 20,
+      "width": 1,
+      "depth": 19,
+      "height": 3.65,
+      "outer": true
+    },
+    {
+      "kind": "wall",
+      "x": 60,
+      "z": 20,
+      "width": 1,
+      "depth": 19,
+      "height": 3.65,
+      "outer": true
+    }
+  ]
+}
