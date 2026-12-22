@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { Readable, Writable } from "node:stream";
 import test from "node:test";
 import { defaults, rebind, keyLabel } from "../public/keys.mjs";
-import { createGameServer } from "../server.mjs";
+import hostedServer, { createGameServer } from "../server.mjs";
 
 const commands=(sequence,overrides={})=>({sequence,x:0,z:0,yaw:0,buttons:0,attack:false,block:false,...overrides});
 test("keybind changes swap duplicates and preserve Escape",()=>{
@@ -160,4 +160,15 @@ test("public duel matchmaking pairs two players and isolates the next challenger
   assert.deepEqual(states[0].players.map(p=>p.id),states[1].players.map(p=>p.id));
   assert.equal(states[0].players[0].stocks,3);
   assert.equal(states[3].room.kind,"quick");
+});
+
+test("hosted entry serves the menu and lobby without binding a local port",async()=>{
+  assert.equal(hostedServer.listening,false);
+  assert.ok(hostedServer.listenerCount("upgrade")>0);
+  const page=await done(send(hostedServer,"GET","/"));
+  assert.equal(page.status,200);
+  assert.match(page.text,/Resonance/);
+  const status=await done(send(hostedServer,"GET","/api/status"));
+  assert.equal(status.status,200);
+  assert.equal(JSON.parse(status.text).rules,"stocks-v5");
 });

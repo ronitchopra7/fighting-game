@@ -219,10 +219,13 @@ export function createGameServer() {
   return server;
 }
 
+// Function hosts import this server. Only the local launcher binds a port.
+const server = createGameServer();
+export default server;
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const host = process.env.HOST || "127.0.0.1";
   let port = Number(process.env.PORT || 4173);
-  const server = createGameServer();
   server.on("error",error => {
     if (error.code==="EADDRINUSE" && !process.env.PORT && port===4173) {
       port=0;
