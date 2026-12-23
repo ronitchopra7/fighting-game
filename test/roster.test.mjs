@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import * as THREE from "../public/vendor/three.module.min.mjs";
-import {Match,fighters,DASH,TICK,standardCooldown} from "../public/combat.mjs";
+import {Match,fighters,DASH,ULTIMATE,TICK,standardCooldown} from "../public/combat.mjs";
 import {View} from "../public/view.mjs";
 import {controls,readControls} from "../public/wire.mjs";
 const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
@@ -439,4 +439,49 @@ test("only a chained strike can shorten the first swing's recovery",()=>{
   }
   assert.equal(a.action,3);
   assert.ok(m.time>=close && m.time>=end-.04 && m.time<end);
+});
+
+for(const [name,kit] of Object.entries(fighters)){
+  test(name+" protects the entire ultimate, then becomes hittable again",()=>{
+    const {m,a,b}=duel(name,16);
+    a.charge=100;
+    input(m,a,{buttons:ULTIMATE});
+    m.step();
+    const cast=a.cast;
+    const end=cast.end+(name==="Arcanist"?.2:0);
+    assert.equal(a.invulnerable,end);
+    while(m.time<end){
+      const attack=fighters.Vanguard.moves[0];
+      assert.equal(m.hit(b,a,attack,{committed:true}),false);
+      assert.equal(m.hit(b,a,fighters.Arcanist.moves[3],{ranged:true}),false);
+      assert.equal(a.health,kit.health);
+      assert.equal(a.stun,0);
+      if(m.time+1e-9<cast.end) assert.equal(a.cast,cast);
+      m.step();
+    }
+    assert.ok(m.hit(b,a,fighters.Brawler.moves[1]));
+    assert.ok(a.health<kit.health);
+  });
+}
+
+test("perfect block stops the hit without cancelling the caster's power-up",()=>{
+  const {m,a,b}=duel();
+  a.charge=100;
+  input(m,a,{buttons:ULTIMATE});
+  input(m,b,{block:true});
+  m.step();
+  assert.equal(b.health,100);
+  assert.equal(a.stun,0);
+  assert.equal(a.action,10);
+  assert.ok(m.events.some(e=>e.type==="parry"));
+});
+
+test("power-ups push unguarded opponents away on contact",()=>{
+  for(const [name,push] of [["Brawler",30],["Vanguard",42],["Blade",76]]){
+    const {m,a,b}=duel(name);
+    a.charge=100;
+    input(m,a,{buttons:ULTIMATE});
+    for(let n=0;n<10 && b.health===100;n++) m.step();
+    assert.ok(Math.abs(b.forceZ-push*.32)<1e-6,name);
+  }
 });

@@ -72,19 +72,19 @@ export const fighters={
     ability("Rising Uppercut",12,false,.14,.08,.08,"upper",7,6,4,55,.8,.4),
     ability("Ground Slam",17,true,.27,.12,.42,"slam",14,0,24,44,.7,.4),
     ability("Flurry Barrage",2,false,.11,.58,.14,"flurry",8,6,28,9,.65,.28)
-  ],moveSpec("Titan Surge",0,24,false,0,.28,.18,"titan",9,0,24,9,0,.28)),
+  ],moveSpec("Titan Surge",0,24,false,0,.28,.18,"titan",9,0,30,9,0,.28)),
   Blade:kit("Blade","Speedster","Step behind their guard and cut through the crowd.",0xff3f69,95,19,4,[
     ability("Crescent Wave",12,false,.14,.5,.18,"wave",50,7,9,0,0,.38),
     ability("Phantom Step",12,false,.09,.1,.12,"blink",35,6,4,0,0,.52),
     ability("Severing Lunge",16,true,.16,.27,.32,"pierce",8,5,60,12,1,.35),
     ability("Tempest Spin",6,false,.14,.38,.13,"spin",12,0,28,7,.75,.54)
-  ],moveSpec("Crimson Tempo",0,35,false,.05,.08,.38,"tempo",25,0,70,15,1,.6)),
+  ],moveSpec("Crimson Tempo",0,35,false,.05,.08,.38,"tempo",25,0,76,15,1,.6)),
   Vanguard:kit("Vanguard","Grappler","Catch their strike. Turn it into a throw.",0xffcd5b,125,14,4,[
     ability("Iron Grip",13,true,.17,.4,.2,"grab",7,6,44,18,1.5,.45),
     ability("Earthshatter",13,true,.28,.09,.09,"quake",28,9,5,48,.9,.5),
     ability("Unstoppable Charge",11,false,.16,.62,.18,"charge",7,7,39,16,1,.45),
     ability("Tectonic Counter",17,false,0,1.2,.34,"counter",8,0,12,-65,1.4,.55)
-  ],moveSpec("Colossus Stance",0,28,false,0,.22,.3,"colossus",12,0,36,16,0,.28)),
+  ],moveSpec("Colossus Stance",0,28,false,0,.22,.3,"colossus",12,0,42,16,0,.28)),
   Arcanist:kit("Arcanist","Zoner","Trap the crowd, then fire down the line.",0x758aff,90,16,4,[
     ability("Arcane Bolt",10,false,.16,.52,.1,"bolt",65,2,4,0,0,.72),
     ability("Gravity Snare",2,false,.2,.1,.22,"snare",12,0,0,0,0,.51),
@@ -385,6 +385,10 @@ export class Match {
     p.cast={m,start:t,open:t+m.startup,close:t+m.startup+m.active,end:t+m.startup+m.active+m.endLag,
       origin:{x:p.x,y:p.y,z:p.z,yaw:p.yaw},seen:new Set(),held:new Set(),count:0,
       scale:p.fighter==="Vanguard" && p.poweredUntil>t?1.3:1};
+    if(action===10){
+      const grace=m.kind==="nova"?.2:0;
+      p.invulnerable=Math.max(p.invulnerable,p.cast.end+grace);
+    }
     if (m.kind==="m1") this.emit("m1Start",p,{life:m.startup});
     if (action>=6) p.combos=p.comboUntil=0;
     if (m.kind==="slam") {p.vy=p.grounded?4.3:-6;p.grounded=false;}
@@ -606,7 +610,7 @@ export class Match {
     const blocked=guard && !m.blockBreak;
     if (blocked && t<=b.parryUntil) {
       b.parryUntil=0;
-      this.interrupt(p,.48);
+      if(t>=p.invulnerable) this.interrupt(p,.48);
       this.emit("parry",b,{attacker:p.id});
       return false;
     }
